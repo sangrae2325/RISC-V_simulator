@@ -35,7 +35,7 @@ python3 tests/run_tests.py                        # 전체 테스트 실행
 ## 파일 배치
 
 ```
-riscv-simulator/
+RISC-V_simulator/
 ├── main.py          # 시작점, fetch, 실행 루프, 종료 출력
 ├── utils.py         # 상수, to_u32, to_signed, sign_extend
 ├── memory.py        # text/data 적재, read_word/write_word, data.out 저장
@@ -45,12 +45,18 @@ riscv-simulator/
     ├── make_test.py
     ├── run_tests.py
     └── cases/       # 케이스마다 text.bin, data.bin, expected_stdout.txt, expected_data.out, README.md
-        ├── s01_* ~ s05_*/       # 교수님 제공 공식 샘플 5세트 (test_input_5sets.zip)
-        ├── t01_spec_example/    # 명세서 7절 예시
-        ├── t07_lw_sw/           # lw/sw 음수·양수 offset, 양 끝 주소
-        ├── t08_data_*/          # data.bin 비어 있음 / 초기값 있음
-        ├── t09_lui_addi_const/  # lui+addi 큰 상수 (음수 imm 보정)
-        └── t10_funct*_*/        # funct3·funct7이 표에 없는 명령어 -> invalid
+        ├── s01_* ~ s05_*/          # 교수님 제공 공식 샘플 5세트 (test_input_5sets.zip)
+        ├── t01_spec_example/       # 명세서 7절 예시
+        ├── t02_addi_negative/      # addi 음수 즉시값
+        ├── t03_signed_branch/      # blt/bge 부호 비교
+        ├── t04_sub_negative/       # sub 음수 결과 32비트
+        ├── t05_x0_protection/      # x0 쓰기 무시
+        ├── t06_backward_branch/    # 뒤로 가는 분기 (반복문)
+        ├── t07_lw_sw/              # lw/sw 음수·양수 offset, 양 끝 주소
+        ├── t08_data_*/             # data.bin 비어 있음 / 초기값 있음
+        ├── t09_lui_addi_const/     # lui+addi 큰 상수 (음수 imm 보정)
+        ├── t10_funct*_*/           # funct3·funct7이 표에 없는 명령어 -> invalid (4개)
+        └── t11_andi_ori_negative/  # andi/ori 음수 즉시값
 ```
 
 ## 작업 규칙
