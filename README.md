@@ -56,7 +56,9 @@ RISC-V_simulator/
         ├── t08_data_*/             # data.bin 비어 있음 / 초기값 있음
         ├── t09_lui_addi_const/     # lui+addi 큰 상수 (음수 imm 보정)
         ├── t10_funct*_*/           # funct3·funct7이 표에 없는 명령어 -> invalid (4개)
-        └── t11_andi_ori_negative/  # andi/ori 음수 즉시값
+        ├── t11_andi_ori_negative/  # andi/ori 음수 즉시값
+        ├── t12_bge_equal/          # 같은 값에서 bge·beq는 분기, blt·bne는 분기 안 함
+        └── t13_exec_limit_boundary/ # 정상 명령어 정확히 1,000,000개 뒤 invalid -> 정상 종료
 ```
 
 ## 작업 규칙

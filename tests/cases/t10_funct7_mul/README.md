@@ -12,7 +12,7 @@ opcode는 지원 명령어와 같지만 funct3/funct7 조합이 표에 없는 �
 | 0x00040008 | 0x00500113 | addi x2, x0, 5 |
 | 0x0004000c | 0x002081b3 | add x3, x1, x2 (x3 = 12) |
 | 0x00040010 | 0x00352023 | sw x3, 0(x10) |
-| 0x00040014 | 0x022081b3 | mul x4, x1, x2 (opcode 0x33, funct3=0, funct7=0x01: funct7가 표에 없음) -> 여기서 종료 |
+| 0x00040014 | 0x022081b3 | mul x3, x1, x2 (opcode 0x33, funct3=0, funct7=0x01: funct7가 표에 없음) -> 여기서 종료 |
 | 0x00040018 | 0x00152223 | sw x1, 4(x10) (실행되면 안 됨) |
 | 0x0004001c | 0x00000000 | invalid instruction (종료) |
 
